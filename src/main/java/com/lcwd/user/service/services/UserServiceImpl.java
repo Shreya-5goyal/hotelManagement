@@ -4,11 +4,11 @@ import com.lcwd.user.service.entities.Hotel;
 import com.lcwd.user.service.entities.Rating;
 import com.lcwd.user.service.entities.User;
 import com.lcwd.user.service.exceptions.ResourceNotFoundException;
+import com.lcwd.user.service.external.services.HotelService;
 import com.lcwd.user.service.repositories.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
@@ -24,6 +24,8 @@ public class UserServiceImpl  implements UserService{
     UserRepository userRepository;
     @Autowired
     private RestTemplate restTemplate;
+    @Autowired
+    private HotelService  hotelService;
 
     private Logger logger=  LoggerFactory.getLogger(UserServiceImpl .class);
 
@@ -51,9 +53,9 @@ public class UserServiceImpl  implements UserService{
 
          List<Rating> hotelList=foObject.stream().map(rating -> {
            //api call at hotels
-             ResponseEntity<Hotel> forEnitity=restTemplate.getForEntity("http://HOTEL-SERVICE/hotels/"+rating.getHotelId(), Hotel.class);
-              Hotel hotel=forEnitity.getBody();
-              logger.info("response status code:{}",forEnitity.getStatusCode());
+           //  ResponseEntity<Hotel> forEnitity=restTemplate.getForEntity("http://HOTEL-SERVICE/hotels/"+rating.getHotelId(), Hotel.class);
+              Hotel hotel=hotelService.getHotel(rating.getHotelId());
+           //   logger.info("response status code:{}",forEnitity.getStatusCode());
               rating.setHotel(hotel);
               return rating;
          }).collect(Collectors.toList()  );
