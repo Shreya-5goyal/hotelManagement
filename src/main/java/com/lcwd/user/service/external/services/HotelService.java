@@ -1,0 +1,7 @@
+package com.lcwd.user.service.external.services;
+
+import org.springframework.cloud.openfeign.FeignClient;
+
+@FeignClient
+public class HotelService {
+}
